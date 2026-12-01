@@ -5,9 +5,12 @@ post:
     Webhook for the `deployment.completed` event. For more info see [Webhooks
     Overview](https://docs.withpersona.com/webhooks).
 
-    This webhook is delivered only to production environments. A deploy that
-    changes only workflow routes is delivered only to the production
-    environments whose route it changed.
+    Every production environment gets the event when a deploy writes an inquiry
+    template route, and each production event carries all template routes that
+    deploy wrote. For an organization using the Deployment Manager, each
+    environment whose workflow route a deploy changed, sandbox included, also
+    gets the event. Workflow routes are scoped to the receiving environment, and
+    sandbox events carry no template routes.
   tags:
     - Deployment events
   x-persona-product: Deployments

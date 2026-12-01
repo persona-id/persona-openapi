@@ -22925,7 +22925,7 @@ webhooks:
       summary: Deployment completed
       description: |-
         Webhook for the `deployment.completed` event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).
-        This webhook is delivered only to production environments. A deploy that changes only workflow routes is delivered only to the production environments whose route it changed.
+        Every production environment gets the event when a deploy writes an inquiry template route, and each production event carries all template routes that deploy wrote. For an organization using the Deployment Manager, each environment whose workflow route a deploy changed, sandbox included, also gets the event. Workflow routes are scoped to the receiving environment, and sandbox events carry no template routes.
       tags:
         - Deployment events
       x-persona-product: Deployments
@@ -31569,6 +31569,50 @@ components:
               type: object
               additionalProperties:
                 $ref: '#/components/schemas/source-data-peekable-attribute'
+    source-data-report-business-classification:
+      title: Business Classification Report Source Data
+      description: |
+        PII-filtered snapshot of a Business Classification report. The `peekable-attributes` bag carries
+        whichever PII-filtered scalar attributes the source organization's configuration allows.
+        Report subtypes do not expose a nested `fields` sub-bucket.
+      unevaluatedProperties: false
+      allOf:
+        - $ref: '#/components/schemas/source-data-base'
+        - type: object
+          properties:
+            type:
+              type: string
+              const: connect/source-data/report/business-classification
+            id:
+              type: string
+              examples:
+                - rep_ABC123
+            peekable-attributes:
+              type: object
+              additionalProperties:
+                $ref: '#/components/schemas/source-data-peekable-attribute'
+    source-data-report-business-online-presence:
+      title: Business Online Presence Report Source Data
+      description: |
+        PII-filtered snapshot of a Business Online Presence report. The `peekable-attributes` bag carries
+        whichever PII-filtered scalar attributes the source organization's configuration allows.
+        Report subtypes do not expose a nested `fields` sub-bucket.
+      unevaluatedProperties: false
+      allOf:
+        - $ref: '#/components/schemas/source-data-base'
+        - type: object
+          properties:
+            type:
+              type: string
+              const: connect/source-data/report/business-online-presence
+            id:
+              type: string
+              examples:
+                - rep_ABC123
+            peekable-attributes:
+              type: object
+              additionalProperties:
+                $ref: '#/components/schemas/source-data-peekable-attribute'
     source-data-report-business-registrations-lookup:
       title: Business Registrations Lookup Report Source Data
       description: |
@@ -31729,6 +31773,8 @@ components:
           connect/source-data/report/adverse-media: '#/components/schemas/source-data-report-adverse-media'
           connect/source-data/report/business-adverse-media: '#/components/schemas/source-data-report-business-adverse-media'
           connect/source-data/report/business-associated-persons: '#/components/schemas/source-data-report-business-associated-persons'
+          connect/source-data/report/business-classification: '#/components/schemas/source-data-report-business-classification'
+          connect/source-data/report/business-online-presence: '#/components/schemas/source-data-report-business-online-presence'
           connect/source-data/report/business-registrations-lookup: '#/components/schemas/source-data-report-business-registrations-lookup'
           connect/source-data/report/business-watchlist: '#/components/schemas/source-data-report-business-watchlist'
           connect/source-data/report/email-address: '#/components/schemas/source-data-report-email-address'
@@ -31758,6 +31804,8 @@ components:
         - $ref: '#/components/schemas/source-data-report-adverse-media'
         - $ref: '#/components/schemas/source-data-report-business-adverse-media'
         - $ref: '#/components/schemas/source-data-report-business-associated-persons'
+        - $ref: '#/components/schemas/source-data-report-business-classification'
+        - $ref: '#/components/schemas/source-data-report-business-online-presence'
         - $ref: '#/components/schemas/source-data-report-business-registrations-lookup'
         - $ref: '#/components/schemas/source-data-report-business-watchlist'
         - $ref: '#/components/schemas/source-data-report-email-address'
@@ -31929,6 +31977,8 @@ components:
                         - verification
                         - report/business-adverse-media
                         - report/business-associated-persons
+                        - report/business-classification
+                        - report/business-online-presence
                         - report/business-registrations-lookup
                         - report/business-watchlist
                         - report/email-address
@@ -31965,6 +32015,8 @@ components:
                         - verification/database
                         - report/business-adverse-media
                         - report/business-associated-persons
+                        - report/business-classification
+                        - report/business-online-presence
                         - report/business-registrations-lookup
                         - report/business-watchlist
                         - report/email-address
@@ -39308,6 +39360,24 @@ components:
                         - 0.7
                       minItems: 2
                       maxItems: 2
+                center-profile-photo-composition-crop:
+                  type:
+                    - object
+                    - 'null'
+                  additionalProperties: false
+                  description: 'On-demand opt-in 1:1 profile-photo composition crop file object for the center selfie (present only when profile photo composition cropping is enabled on the template).'
+                  properties:
+                    byte-size:
+                      description: 'Null for on-demand crops (derived on retrieval, not stored at rest).'
+                      type:
+                        - integer
+                        - 'null'
+                    filename:
+                      example: center_photo_profile_composition_crop.jpg
+                      type: string
+                    url:
+                      example: 'https://files.withpersona.com/...'
+                      type: string
                 center-photo-url:
                   type:
                     - string
