@@ -23016,7 +23016,7 @@
               "schema": {
                 "properties": {
                   "claim-type": {
-                    "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update.",
+                    "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n- age_over18_texas\n- age_over18_louisiana\n- age_over18_mississippi\n- age_over18_montana\n- age_over18_idaho\n- age_over18_arkansas\n- age_over18_north_dakota\n- age_over18_nebraska\n- age_over18_missouri\n- age_over18_arizona\n- age_over18_ohio\n- age_over18_georgia\n- age_over18_florida\n- age_over18_kentucky\n- age_over18_wyoming\n- age_over18_utah\n- age_over18_alabama\n- age_over18_north_carolina\n- age_over18_virginia\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update.",
                     "type": "string",
                     "examples": [
                       "live_human_presence"
@@ -23194,7 +23194,7 @@
               "schema": {
                 "properties": {
                   "claim-type": {
-                    "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update.",
+                    "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n- age_over18_texas\n- age_over18_louisiana\n- age_over18_mississippi\n- age_over18_montana\n- age_over18_idaho\n- age_over18_arkansas\n- age_over18_north_dakota\n- age_over18_nebraska\n- age_over18_missouri\n- age_over18_arizona\n- age_over18_ohio\n- age_over18_georgia\n- age_over18_florida\n- age_over18_kentucky\n- age_over18_wyoming\n- age_over18_utah\n- age_over18_alabama\n- age_over18_north_carolina\n- age_over18_virginia\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update.",
                     "type": "string",
                     "examples": [
                       "live_human_presence"
@@ -55314,6 +55314,14 @@
                               ],
                               "example": "C1234567"
                             },
+                            "registration-number-type": {
+                              "description": "Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_<province/territory code> from the issuing registry; null otherwise.",
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "CA_ON"
+                            },
                             "employer-identification-number": {
                               "description": "US federal tax identifier. Populated on United States results only.",
                               "type": [
@@ -65508,6 +65516,20 @@
                     ]
                   },
                   "phone": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tier": {
+                    "description": "The itsme tier this verification ran on, either `basic` or `full`. Verifications created before tiers existed ran on `full`.",
+                    "type": "string",
+                    "examples": [
+                      "full"
+                    ]
+                  },
+                  "its-me-subject": {
+                    "description": "Pseudonymous itsme subject identifier. Only returned for verifications on the `basic` tier; it is not a national identification number.",
                     "type": [
                       "string",
                       "null"
