@@ -327,6 +327,41 @@ patch:
               additionalProperties: false
           type: object
           additionalProperties: false
+      multipart/form-data:
+        schema:
+          description: >-
+            Use multipart/form-data to upload attachments as files instead of
+            base 64 encoded data.
+          properties:
+            data:
+              properties:
+                attributes:
+                  properties:
+                    attachments:
+                      description: List of PDF and image files to add to this case.
+                      items:
+                        type: string
+                        contentMediaType: application/octet-stream
+                      type: array
+                    case-queue-id:
+                      $ref: ../components/schemas/case-queue-id.yaml
+                    fields:
+                      $ref: ../components/schemas/fields.yaml
+                  type: object
+                  additionalProperties: false
+              type: object
+              additionalProperties: false
+            meta:
+              $ref: ../components/schemas/meta.yaml
+          type: object
+          additionalProperties: false
+        examples:
+          Attachment upload:
+            value:
+              data:
+                attributes:
+                  attachments:
+                    - (binary file)
   responses:
     '200':
       headers:

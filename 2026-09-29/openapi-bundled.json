@@ -7099,6 +7099,57 @@
                 "type": "object",
                 "additionalProperties": false
               }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "description": "Use multipart/form-data to upload attachments as files instead of base 64 encoded data.",
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "attributes": {
+                        "properties": {
+                          "attachments": {
+                            "description": "List of PDF and image files to add to this case.",
+                            "items": {
+                              "type": "string",
+                              "contentMediaType": "application/octet-stream"
+                            },
+                            "type": "array"
+                          },
+                          "case-queue-id": {
+                            "$ref": "#/components/schemas/case-queue-id"
+                          },
+                          "fields": {
+                            "$ref": "#/components/schemas/fields"
+                          }
+                        },
+                        "type": "object",
+                        "additionalProperties": false
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/meta"
+                  }
+                },
+                "type": "object",
+                "additionalProperties": false
+              },
+              "examples": {
+                "Attachment upload": {
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "attachments": [
+                          "(binary file)"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         },
@@ -12654,6 +12705,14 @@
                           "integer",
                           "null"
                         ]
+                      },
+                      "ios-app-attest-team-id": {
+                        "description": "Apple Developer Team ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template.",
+                        "type": "string"
+                      },
+                      "ios-app-attest-bundle-id": {
+                        "description": "iOS app bundle ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template.",
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false,
@@ -60827,6 +60886,40 @@
             }
           ]
         }
+      },
+      "case-queue-id": {
+        "description": "ID of the case queue to put this case in. Set to null to remove case from case queue.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fields": {
+        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template.",
+        "examples": [
+          {
+            "preferred-name": "Albert"
+          }
+        ],
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "properties": {
+          "sla-expires-in-seconds": {
+            "description": "Number of seconds from now when SLA expires (max of 90 days). Set to null to clear SLA.",
+            "examples": [
+              7200,
+              null
+            ],
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
       },
       "device": {
         "type": "object",
