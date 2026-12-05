@@ -1,0 +1,51 @@
+post:
+  operationId: webhook-exporter-insight-query-ready
+  summary: Insight Query export ready
+  description: >-
+    Webhook for the `exporter/insight-query.ready` event. For more info see
+    [Webhooks Overview](https://docs.withpersona.com/webhooks).
+  tags:
+    - Exporter events
+  x-persona-product: Exporters
+  parameters:
+    - $ref: ../components/parameters/persona-signature-header.yaml
+    - $ref: ../components/parameters/persona-webhook-attempts-made.yaml
+    - $ref: ../components/parameters/persona-webhook-attempts-left.yaml
+    - $ref: ../components/parameters/persona-webhook-first-attempted-at.yaml
+  requestBody:
+    content:
+      application/json:
+        schema:
+          type: object
+          additionalProperties: false
+          properties:
+            data:
+              type: object
+              unevaluatedProperties: false
+              allOf:
+                - $ref: ../components/schemas/webhook-body-shared-data.yaml
+                - type: object
+                  properties:
+                    attributes:
+                      unevaluatedProperties: false
+                      allOf:
+                        - type: object
+                          properties:
+                            name:
+                              type: string
+                              const: exporter/insight-query.ready
+                            payload:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                data:
+                                  $ref: ../components/schemas/insight-query.yaml
+                        - $ref: >-
+                            ../components/schemas/webhook-body-shared-attributes.yaml
+        examples:
+          Example Body:
+            $ref: >-
+              ../components/examples/exporter-insight-query-ready-webhook-body.yaml
+  responses:
+    '200':
+      $ref: ../components/responses/success.yaml

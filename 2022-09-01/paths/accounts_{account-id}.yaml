@@ -212,6 +212,20 @@ patch:
         type: string
   requestBody:
     content:
+      multipart/form-data:
+        schema:
+          description: >-
+            Use multipart/form-data to upload images as files. Each field takes
+            the same value as in a JSON request, except that a file part can
+            replace an object of base 64 encoded data.
+          $ref: ../components/schemas/schema.yaml
+        examples:
+          Selfie photo upload:
+            value:
+              data:
+                attributes:
+                  fields:
+                    selfie_photo: (binary image file)
       application/json:
         schema:
           properties:

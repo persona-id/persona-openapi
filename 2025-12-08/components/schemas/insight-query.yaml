@@ -1,0 +1,98 @@
+type: object
+additionalProperties: false
+description: An Insight Query export object
+properties:
+  type:
+    type: string
+    const: exporter/insight-query
+  id:
+    type: string
+    examples:
+      - xprt_9tKqH4xVnR2bPmYwL9sTgD3c
+  attributes:
+    additionalProperties: false
+    type: object
+    properties:
+      status:
+        description: >-
+          Possible values:
+
+          - pending
+
+          - processing
+
+          - ready
+
+          - errored
+
+          - canceled
+
+          - archived
+
+
+          Do not assume this is a static enumeration; Persona may add new values
+          in
+
+          the future without a versioned update.
+        type: string
+      filename:
+        type:
+          - string
+          - 'null'
+        examples:
+          - insight-query-export.zip
+      created-at:
+        type: string
+        format: date-time
+        examples:
+          - '2024-02-15T23:48:17.732Z'
+      completed-at:
+        type:
+          - string
+          - 'null'
+        format: date-time
+        examples:
+          - '2024-02-15T23:49:02.114Z'
+      archived-at:
+        type:
+          - string
+          - 'null'
+        format: date-time
+        examples:
+          - null
+      file:
+        description: >-
+          The generated export file, with a signed download URL that expires
+          after the webhook's file access token expiry. Null until the export is
+          ready.
+        $ref: ./file.yaml
+      insight-query-id:
+        description: >-
+          The ID of the saved Data Explorer query this export ran. Null for
+          exports of unsaved queries.
+        type:
+          - string
+          - 'null'
+        examples:
+          - isq_Kd8mVv3RqTzP7bWnLxYcHs2A
+  relationships:
+    type: object
+    additionalProperties: false
+    properties:
+      user:
+        type: object
+        additionalProperties: false
+        properties:
+          data:
+            type:
+              - object
+              - 'null'
+            additionalProperties: false
+            properties:
+              id:
+                type: string
+                examples:
+                  - user_3VghhbvDc7UuUNT8uZrqZjsk
+              type:
+                type: string
+                const: user
