@@ -4,14 +4,18 @@ properties:
   resource-type:
     type: string
     description: >-
-      The platform resource type the route targets. `inquiry-template` is the
-      only supported resource type today; `workflow` and `scheduled-run-config`
-      support is planned for a future deploy-manager release.
+      The platform resource type the route targets: `inquiry-template`,
+      `workflow` or `scheduled-run-config`. A `deployment.completed` event keeps
+      the routes it was sent with.
     examples:
       - inquiry-template
+      - workflow
+      - scheduled-run-config
   template-id:
     type: string
-    description: The token of the resource template the route targets.
+    description: >-
+      The token of the resource template the route targets: an Inquiry Template,
+      a Workflow or a Scheduled Run Config.
     examples:
       - itmpl_H5wJqL8vNrXmPyKsTdGc2Vz
   environment:
@@ -154,7 +158,8 @@ properties:
       - string
       - 'null'
     description: >-
-      The token of the deployment that wrote this route, when it predates this
-      deployment; null when this deployment wrote it.
+      The token of the deployment that wrote this route. On a Deployment, set
+      only when the route predates that deployment, and null when that
+      deployment wrote it.
     examples:
       - dply_1AbCdEfGhIjKlMnOpQrStUv

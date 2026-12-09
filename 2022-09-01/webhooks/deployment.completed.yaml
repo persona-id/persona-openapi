@@ -5,7 +5,22 @@ post:
     Webhook for the `deployment.completed` event. For more info see [Webhooks
     Overview](https://docs.withpersona.com/webhooks).
 
-    This webhook is delivered only to production environments.
+    Every production environment gets the event when a deploy writes an inquiry
+    template route, and each production event carries all template routes that
+    deploy wrote. When your organization uses the Workflow Deployment Manager, a
+    workflow deploy that sends this event sends it to each environment whose
+    workflow route it changed, sandbox included. Workflow routes are scoped to
+    the receiving environment, and sandbox events carry no template routes.
+
+    Some workflow route changes send no event. For example, creating a workflow
+    sends no event, and its environments may have a "don't run" route or no
+    route yet; archiving a paused workflow changes its routes to "don't run"
+    without sending it; and a plan change that adds environments routes existing
+    workflows there without sending it. To read a workflow's current routes, use
+    the Deployments API rather than waiting for this event. The Deployments API
+    needs a Production API key with the `deployment.read` permission; a Sandbox
+    API key gets a 401. To read sandbox routes, pass the sandbox environment's
+    ID in `filter[environment-id]`.
   tags:
     - Deployment events
   x-persona-product: Deployments

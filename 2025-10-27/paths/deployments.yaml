@@ -1,14 +1,18 @@
 get:
   description: >-
     Returns a list of your organization's deployments, newest first. Results are
-    returned in reverse chronological order.
+    returned in reverse chronological order. When your organization uses the
+    Workflow Deployment Manager, a deployment that changed only workflows is
+    listed too, and deployments carry their workflow routes; otherwise both are
+    left out, including under `filter[template-id]`.
 
     Each deployment's `routes` carry the effective state as of that deployment —
     the newest route per (resource template, environment) key at or before it.
     Pass `filter[changes-only]=true` to render only the rows each deployment
     wrote, so the list reads as a change history. `filter[environment-id]` and
     `filter[template-id]` narrow both the deployments listed and the routes each
-    one carries.
+    one carries. A deployment can carry at most 1,000 routes; when one would
+    carry more, the request returns 422, and these filters narrow it.
 
     This endpoint requires a production API key; sandbox API keys receive 401.
   operationId: list-all-deployments
@@ -32,7 +36,10 @@ get:
               - env_2VpXc7nMqZwKjRfLsGdYb8Ht
             type: string
           template-id:
-            description: Filter deployments and routes to a single resource template.
+            description: >-
+              Only deployments that changed a route of this Inquiry Template,
+              Workflow or Scheduled Run Config, each with only that resource's
+              routes.
             examples:
               - itmpl_H5wJqL8vNrXmPyKsTdGc2Vz
             type: string
