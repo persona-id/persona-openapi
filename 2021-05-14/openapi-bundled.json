@@ -1526,7 +1526,7 @@
     },
     "/accounts/{account-id}/add-relation": {
       "post": {
-        "description": "Adds a relation from an Account to a target Account or Transaction",
+        "description": "Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under `meta.fields` when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.",
         "operationId": "accounts-add-relation",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
@@ -1571,6 +1571,11 @@
                       "target-object-id": {
                         "type": "string",
                         "description": "ID of the target Account or Transaction to relate to."
+                      },
+                      "fields": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Account response."
                       }
                     },
                     "type": "object",
@@ -27653,7 +27658,7 @@
           "Transactions"
         ],
         "x-persona-product": "Transactions",
-        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. No effect if the relation already exists.",
+        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.",
         "operationId": "transactions-add-relation",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
@@ -27699,6 +27704,11 @@
                       "target-object-id": {
                         "type": "string",
                         "description": "ID of the target Account or Transaction to relate to."
+                      },
+                      "fields": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Transaction response."
                       }
                     },
                     "type": "object",
@@ -31750,6 +31760,9 @@
           },
           "429": {
             "$ref": "#/components/responses/too-many-requests"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
         },
         "summary": "Search Webhook Events",
@@ -49746,6 +49759,99 @@
           }
         ]
       },
+      "source-data-verification-database-serpro": {
+        "title": "Database SERPRO Verification Source Data",
+        "description": "PII-filtered snapshot of a Database SERPRO verification. The `peekable-attributes` bag carries\nwhichever PII-filtered scalar attributes the source organization's configuration allows.\nVerification subtypes do not expose a nested `fields` sub-bucket.\n",
+        "unevaluatedProperties": false,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/source-data-base"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "connect/source-data/verification/database-serpro"
+              },
+              "id": {
+                "type": "string",
+                "examples": [
+                  "ver_ABC123"
+                ]
+              },
+              "peekable-attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/source-data-peekable-attribute"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "source-data-verification-database-aadhaar": {
+        "title": "Database Aadhaar Verification Source Data",
+        "description": "PII-filtered snapshot of a Database Aadhaar verification. The `peekable-attributes` bag carries\nwhichever PII-filtered scalar attributes the source organization's configuration allows.\nVerification subtypes do not expose a nested `fields` sub-bucket.\n",
+        "unevaluatedProperties": false,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/source-data-base"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "connect/source-data/verification/database-aadhaar"
+              },
+              "id": {
+                "type": "string",
+                "examples": [
+                  "ver_ABC123"
+                ]
+              },
+              "peekable-attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/source-data-peekable-attribute"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "source-data-verification-credit-card": {
+        "title": "Credit Card Verification Source Data",
+        "description": "PII-filtered snapshot of a Credit Card verification. The `peekable-attributes` bag carries\nwhichever PII-filtered scalar attributes the source organization's configuration allows.\nVerification subtypes do not expose a nested `fields` sub-bucket.\n",
+        "unevaluatedProperties": false,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/source-data-base"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "connect/source-data/verification/credit-card"
+              },
+              "id": {
+                "type": "string",
+                "examples": [
+                  "ver_ABC123"
+                ]
+              },
+              "peekable-attributes": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/source-data-peekable-attribute"
+                }
+              }
+            }
+          }
+        ]
+      },
       "source-data-verification-business-website": {
         "title": "Business Website Verification Source Data",
         "description": "PII-filtered snapshot of a Business Website verification. The `peekable-attributes` bag carries\nwhichever PII-filtered scalar attributes the source organization's configuration allows.\nVerification subtypes do not expose a nested `fields` sub-bucket.\n",
@@ -50110,6 +50216,9 @@
             "connect/source-data/verification/age-key": "#/components/schemas/source-data-verification-age-key",
             "connect/source-data/verification/bank-pennydrop": "#/components/schemas/source-data-verification-bank-pennydrop",
             "connect/source-data/verification/persona-id": "#/components/schemas/source-data-verification-persona-id",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/source-data-verification-database-serpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/source-data-verification-database-aadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/source-data-verification-credit-card",
             "connect/source-data/verification/business-website": "#/components/schemas/source-data-verification-business-website",
             "connect/source-data/verification/database-uk-dvla": "#/components/schemas/source-data-verification-database-uk-dvla",
             "connect/source-data/verification/database-standard": "#/components/schemas/source-data-verification-database-standard",
@@ -50150,6 +50259,15 @@
           },
           {
             "$ref": "#/components/schemas/source-data-verification-persona-id"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-database-serpro"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-database-aadhaar"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-credit-card"
           },
           {
             "$ref": "#/components/schemas/source-data-verification-business-website"
@@ -50630,6 +50748,9 @@
             "connect/source-data/verification/age-key": "#/components/schemas/source-data-verification-age-key",
             "connect/source-data/verification/bank-pennydrop": "#/components/schemas/source-data-verification-bank-pennydrop",
             "connect/source-data/verification/persona-id": "#/components/schemas/source-data-verification-persona-id",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/source-data-verification-database-serpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/source-data-verification-database-aadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/source-data-verification-credit-card",
             "connect/source-data/verification/business-website": "#/components/schemas/source-data-verification-business-website",
             "connect/source-data/verification/database-uk-dvla": "#/components/schemas/source-data-verification-database-uk-dvla",
             "connect/source-data/verification/database-standard": "#/components/schemas/source-data-verification-database-standard",
@@ -50682,6 +50803,15 @@
           },
           {
             "$ref": "#/components/schemas/source-data-verification-persona-id"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-database-serpro"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-database-aadhaar"
+          },
+          {
+            "$ref": "#/components/schemas/source-data-verification-credit-card"
           },
           {
             "$ref": "#/components/schemas/source-data-verification-business-website"
@@ -54543,19 +54673,126 @@
                               "description": "Date the registration was issued"
                             },
                             "issuing-authority": {
-                              "type": "string",
+                              "type": [
+                                "string",
+                                "null"
+                              ],
                               "description": "Authority that issued the registration"
                             },
                             "file-number": {
                               "type": "string",
                               "description": "Official registration number"
                             },
+                            "registration-numbers": {
+                              "type": "array",
+                              "description": "Registration identifiers for the business. Only on `international` records.",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "value": {
+                                    "type": "string",
+                                    "description": "The registration identifier"
+                                  },
+                                  "description": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "What the identifier is, when the registry provides it"
+                                  }
+                                }
+                              }
+                            },
+                            "registration-status": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Registration status as reported by the registry. Only on `international` records."
+                            },
                             "documents-status": {
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "description": "The document enrichment status (`pending`, `completed`, or `errored`). Null when document enrichment was not requested for this registry record."
+                              "description": "The document retrieval status (`pending`, `completed`, or `errored`). Null when documents were not requested for this registry record."
+                            },
+                            "documents": {
+                              "type": "array",
+                              "description": "Registry documents retrieved for this registry record.",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "Document name"
+                                  },
+                                  "date": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "description": "Date the document was issued. An ISO 8601 date on `international` records."
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "description": "URL to download the document. It may expire; request the report again for a fresh one."
+                                  },
+                                  "byte-size": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "description": "Size of the document in bytes"
+                                  },
+                                  "document-types": {
+                                    "type": "array",
+                                    "description": "Document types this document covers (`registry_extract`, `articles_of_association`, `beneficial_ownership_extract`). Only on `international` records.",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "associated-persons": {
+                              "type": "array",
+                              "description": "People associated with the business on this registry record",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "names": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "value": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "positions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "value": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             },
                             "registered-name": {
                               "type": "string",
@@ -54601,27 +54838,45 @@
                                     "description": "Full unstructured address"
                                   },
                                   "street-1": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "Street address"
                                   },
                                   "street-2": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "Street address"
                                   },
                                   "city": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "City"
                                   },
                                   "subdivision": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "State/province/region"
                                   },
                                   "postal-code": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "Postal code"
                                   },
                                   "country-code": {
-                                    "type": "string",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
                                     "description": "Country code"
                                   }
                                 }

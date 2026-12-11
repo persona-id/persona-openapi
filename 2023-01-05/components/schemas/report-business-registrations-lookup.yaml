@@ -63,19 +63,110 @@ properties:
                       format: date
                       description: Date the registration was issued
                     issuing-authority:
-                      type: string
+                      type:
+                        - string
+                        - 'null'
                       description: Authority that issued the registration
                     file-number:
                       type: string
                       description: Official registration number
+                    registration-numbers:
+                      type: array
+                      description: >-
+                        Registration identifiers for the business. Only on
+                        `international` records.
+                      items:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          value:
+                            type: string
+                            description: The registration identifier
+                          description:
+                            type:
+                              - string
+                              - 'null'
+                            description: >-
+                              What the identifier is, when the registry provides
+                              it
+                    registration-status:
+                      type:
+                        - string
+                        - 'null'
+                      description: >-
+                        Registration status as reported by the registry. Only on
+                        `international` records.
                     documents-status:
                       type:
                         - string
                         - 'null'
                       description: >-
-                        The document enrichment status (`pending`, `completed`,
-                        or `errored`). Null when document enrichment was not
-                        requested for this registry record.
+                        The document retrieval status (`pending`, `completed`,
+                        or `errored`). Null when documents were not requested
+                        for this registry record.
+                    documents:
+                      type: array
+                      description: Registry documents retrieved for this registry record.
+                      items:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          name:
+                            type:
+                              - string
+                              - 'null'
+                            description: Document name
+                          date:
+                            type:
+                              - string
+                              - 'null'
+                            description: >-
+                              Date the document was issued. An ISO 8601 date on
+                              `international` records.
+                          url:
+                            type: string
+                            description: >-
+                              URL to download the document. It may expire;
+                              request the report again for a fresh one.
+                          byte-size:
+                            type:
+                              - integer
+                              - 'null'
+                            description: Size of the document in bytes
+                          document-types:
+                            type: array
+                            description: >-
+                              Document types this document covers
+                              (`registry_extract`, `articles_of_association`,
+                              `beneficial_ownership_extract`). Only on
+                              `international` records.
+                            items:
+                              type: string
+                    associated-persons:
+                      type: array
+                      description: >-
+                        People associated with the business on this registry
+                        record
+                      items:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          names:
+                            type: array
+                            items:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                value:
+                                  type: string
+                          positions:
+                            type: array
+                            items:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                value:
+                                  type: string
                     registered-name:
                       type: string
                       description: Official registered business name
@@ -110,22 +201,34 @@ properties:
                               - 'null'
                             description: Full unstructured address
                           street-1:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: Street address
                           street-2:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: Street address
                           city:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: City
                           subdivision:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: State/province/region
                           postal-code:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: Postal code
                           country-code:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: Country code
                     legal-entity-type:
                       type: string

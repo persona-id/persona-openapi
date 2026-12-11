@@ -1,5 +1,10 @@
 post:
-  description: Adds a relation from an Account to a target Account or Transaction
+  description: >-
+    Adds a relation from an Account to a target Account or Transaction.
+    Optionally accepts relation field values under `meta.fields` when relation
+    hierarchy fields are enabled for your organization, finding or creating the
+    relation and merging the supplied field values without changing the Account
+    response shape.
   operationId: accounts-add-relation
   externalDocs:
     description: Full documentation for this API on the Persona website.
@@ -33,6 +38,20 @@ post:
                 target-object-id:
                   type: string
                   description: ID of the target Account or Transaction to relate to.
+                fields:
+                  type: object
+                  additionalProperties: true
+                  description: >-
+                    Optional map of relation field keys to values to merge into
+                    the relation. Omitted keys are preserved; an explicit `null`
+                    value clears that field. Requires relation hierarchy fields
+                    to be enabled for the organization (returns `403` when
+                    disabled, including when `{}` or `null` is provided) and
+                    non-empty field schemas on the relation schema (returns
+                    `400` otherwise). Invalid values, unknown field keys, and
+                    write-once violations return `400` without creating the
+                    relation. Relation fields are not returned in the Account
+                    response.
               type: object
               additionalProperties: false
               required:
