@@ -24216,6 +24216,9 @@
                   "BusinessNonprofit": {
                     "$ref": "#/components/examples/report-business-nonprofit"
                   },
+                  "BusinessSearch": {
+                    "$ref": "#/components/examples/report-business-search"
+                  },
                   "IpAddress": {
                     "$ref": "#/components/examples/report-ip-address"
                   }
@@ -55926,12 +55929,15 @@
                               "example": "C1234567"
                             },
                             "registration-number-type": {
-                              "description": "Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_<province/territory code> from the issuing registry; null otherwise.",
+                              "description": "Issuing registry of registration-number. Null when the registry is unknown.\n\nCodes use an uppercase ISO country prefix.\n\nCanadian values: `CA_FEDERAL` (Corporations Canada) or a provincial or territorial code: `CA_AB`, `CA_BC`, `CA_MB`, `CA_NB`, `CA_NL`, `CA_NS`, `CA_NT`, `CA_NU`, `CA_ON`, `CA_PE`, `CA_QC`, `CA_SK`, `CA_YT`.\n\nEuropean values:\n\n- `AT_FN`: Firmenbuchnummer (AT)\n- `BE_KBO`: Kruispuntbank van Ondernemingen number (BE)\n- `CY_HE`: Company (CY)\n- `CY_S`: Partnership (CY)\n- `CY_BN`: Business name (CY)\n- `CZ_ICO`: Identifikační číslo osoby (CZ)\n- `DE_HRA`: Handelsregister Abteilung A (DE)\n- `DE_HRB`: Handelsregister Abteilung B (DE)\n- `DE_GNR`: Genossenschaftsregister (DE)\n- `DE_GSR`: Gesellschaftsregister (DE)\n- `DE_PR`: Partnerschaftsregister (DE)\n- `DE_VR`: Vereinsregister (DE)\n- `DK_CVR`: Det Centrale Virksomhedsregister number (DK)\n- `ES_NIF`: Número de Identificación Fiscal (ES)\n- `FI_Y_TUNNUS`: Yritys- ja yhteisötunnus (FI)\n- `FR_SIREN`: Système d'identification du répertoire des entreprises (FR)\n- `FR_SIRET`: Système d'identification du répertoire des établissements (FR)\n- `GR_GEMI`: General Commercial Registry number (GR)\n- `IE_CRO`: Companies Registration Office number (IE)\n- `IT_REA`: Repertorio Economico Amministrativo, Chamber of Commerce number (IT)\n- `LI_FL`: Liechtenstein Commercial Register number\n- `LV_REG_NR`: Register of Enterprises registration number (LV)\n- `MT_C`: Company (MT)\n- `MT_P`: Partnership en nom collectif (MT)\n- `MT_PCOMM`: Partnership en commandite (MT)\n- `NL_KVK`: Kamer van Koophandel number (NL)\n- `NO_ORGNR`: Organisasjonsnummer (NO)\n- `PL_KRS`: Krajowy Rejestr Sądowy number (PL)\n- `PT_NIPC`: Número de Identificação de Pessoa Coletiva (PT)\n- `RO_CUI`: Cod Unic de Înregistrare (RO)\n- `RO_J`: Trade Register number, companies (RO)\n- `RO_F`: Trade Register number, authorized individuals (RO)\n- `RO_C`: Trade Register number, cooperatives (RO)\n- `SE_ORGNR`: Organisationsnummer (SE)\n- `SK_ICO`: Identifikačné číslo organizácie (SK)",
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "example": "CA_ON"
+                              "examples": [
+                                "DE_HRB",
+                                "CA_ON"
+                              ]
                             },
                             "employer-identification-number": {
                               "description": "US federal tax identifier. Populated on United States results only.",
@@ -63965,7 +63971,7 @@
                 ]
               },
               "payload": {
-                "description": "For a Persona-defined event, the entire serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it, returned exactly as sent -- its keys are never re-cased.",
+                "description": "For a Persona-defined event, the serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it; its keys are never re-cased. A redacted event without a retained payload returns only the entity type and ID in `data`, or an empty object for a custom event or when the entity cannot be identified.",
                 "type": "object",
                 "additionalProperties": true,
                 "properties": {
@@ -80966,6 +80972,51 @@
                   "revocation-status-date": "12/31/2005 12:00:00 AM",
                   "most-recent-ftb": "10/21/2026 12:00:00 AM"
                 }
+              }
+            }
+          }
+        }
+      },
+      "report-business-search": {
+        "value": {
+          "data": {
+            "type": "report/business-search",
+            "id": "rep_000000000000000000000000000000",
+            "attributes": {
+              "status": "ready",
+              "created-at": "2026-11-23T18:30:00.000Z",
+              "completed-at": "2026-11-23T18:30:00.000Z",
+              "redacted-at": null,
+              "report-template-version-name": "v1",
+              "has-match": true,
+              "is-continuous": false,
+              "is-recurring": false,
+              "tags": [],
+              "query": {
+                "country-code": "DE",
+                "business-name": "Example GmbH",
+                "registration-number": null,
+                "address-street-1": null,
+                "address-street-2": null,
+                "address-city": null,
+                "address-subdivision": null,
+                "address-postal-code": null,
+                "max-results": 3
+              },
+              "result": {
+                "error": null,
+                "businesses": [
+                  {
+                    "business-name": "Example GmbH",
+                    "registration-number": "HRB 100001 Amtsgericht Braunschweig",
+                    "registration-number-type": "DE_HRB",
+                    "employer-identification-number": null,
+                    "entity-type": "GmbH",
+                    "incorporation-date": null,
+                    "addresses": [],
+                    "ubos": []
+                  }
+                ]
               }
             }
           }

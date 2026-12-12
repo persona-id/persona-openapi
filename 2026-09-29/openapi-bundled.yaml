@@ -15758,6 +15758,8 @@ paths:
                   $ref: '#/components/examples/report-screening'
                 BusinessNonprofit:
                   $ref: '#/components/examples/report-business-nonprofit'
+                BusinessSearch:
+                  $ref: '#/components/examples/report-business-search'
                 IpAddress:
                   $ref: '#/components/examples/report-ip-address'
               schema:
@@ -36073,11 +36075,56 @@ components:
                               - 'null'
                             example: C1234567
                           registration-number-type:
-                            description: 'Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_<province/territory code> from the issuing registry; null otherwise.'
+                            description: |-
+                              Issuing registry of registration-number. Null when the registry is unknown.
+
+                              Codes use an uppercase ISO country prefix.
+
+                              Canadian values: `CA_FEDERAL` (Corporations Canada) or a provincial or territorial code: `CA_AB`, `CA_BC`, `CA_MB`, `CA_NB`, `CA_NL`, `CA_NS`, `CA_NT`, `CA_NU`, `CA_ON`, `CA_PE`, `CA_QC`, `CA_SK`, `CA_YT`.
+
+                              European values:
+
+                              - `AT_FN`: Firmenbuchnummer (AT)
+                              - `BE_KBO`: Kruispuntbank van Ondernemingen number (BE)
+                              - `CY_HE`: Company (CY)
+                              - `CY_S`: Partnership (CY)
+                              - `CY_BN`: Business name (CY)
+                              - `CZ_ICO`: Identifikační číslo osoby (CZ)
+                              - `DE_HRA`: Handelsregister Abteilung A (DE)
+                              - `DE_HRB`: Handelsregister Abteilung B (DE)
+                              - `DE_GNR`: Genossenschaftsregister (DE)
+                              - `DE_GSR`: Gesellschaftsregister (DE)
+                              - `DE_PR`: Partnerschaftsregister (DE)
+                              - `DE_VR`: Vereinsregister (DE)
+                              - `DK_CVR`: Det Centrale Virksomhedsregister number (DK)
+                              - `ES_NIF`: Número de Identificación Fiscal (ES)
+                              - `FI_Y_TUNNUS`: Yritys- ja yhteisötunnus (FI)
+                              - `FR_SIREN`: Système d'identification du répertoire des entreprises (FR)
+                              - `FR_SIRET`: Système d'identification du répertoire des établissements (FR)
+                              - `GR_GEMI`: General Commercial Registry number (GR)
+                              - `IE_CRO`: Companies Registration Office number (IE)
+                              - `IT_REA`: Repertorio Economico Amministrativo, Chamber of Commerce number (IT)
+                              - `LI_FL`: Liechtenstein Commercial Register number
+                              - `LV_REG_NR`: Register of Enterprises registration number (LV)
+                              - `MT_C`: Company (MT)
+                              - `MT_P`: Partnership en nom collectif (MT)
+                              - `MT_PCOMM`: Partnership en commandite (MT)
+                              - `NL_KVK`: Kamer van Koophandel number (NL)
+                              - `NO_ORGNR`: Organisasjonsnummer (NO)
+                              - `PL_KRS`: Krajowy Rejestr Sądowy number (PL)
+                              - `PT_NIPC`: Número de Identificação de Pessoa Coletiva (PT)
+                              - `RO_CUI`: Cod Unic de Înregistrare (RO)
+                              - `RO_J`: Trade Register number, companies (RO)
+                              - `RO_F`: Trade Register number, authorized individuals (RO)
+                              - `RO_C`: Trade Register number, cooperatives (RO)
+                              - `SE_ORGNR`: Organisationsnummer (SE)
+                              - `SK_ICO`: Identifikačné číslo organizácie (SK)
                             type:
                               - string
                               - 'null'
-                            example: CA_ON
+                            examples:
+                              - DE_HRB
+                              - CA_ON
                           employer-identification-number:
                             description: US federal tax identifier. Populated on United States results only.
                             type:
@@ -41702,7 +41749,7 @@ components:
                 - account.tag-added
                 - custom.object.processed
             payload:
-              description: 'For a Persona-defined event, the entire serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it, returned exactly as sent -- its keys are never re-cased.'
+              description: 'For a Persona-defined event, the serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it; its keys are never re-cased. A redacted event without a retained payload returns only the entity type and ID in `data`, or an empty object for a custom event or when the entity cannot be identified.'
               type: object
               additionalProperties: true
               properties:
@@ -53562,6 +53609,42 @@ components:
                 revocation-status: true
                 revocation-status-date: '12/31/2005 12:00:00 AM'
                 most-recent-ftb: '10/21/2026 12:00:00 AM'
+    report-business-search:
+      value:
+        data:
+          type: report/business-search
+          id: rep_000000000000000000000000000000
+          attributes:
+            status: ready
+            created-at: '2026-11-23T18:30:00.000Z'
+            completed-at: '2026-11-23T18:30:00.000Z'
+            redacted-at: null
+            report-template-version-name: v1
+            has-match: true
+            is-continuous: false
+            is-recurring: false
+            tags: []
+            query:
+              country-code: DE
+              business-name: Example GmbH
+              registration-number: null
+              address-street-1: null
+              address-street-2: null
+              address-city: null
+              address-subdivision: null
+              address-postal-code: null
+              max-results: 3
+            result:
+              error: null
+              businesses:
+                - business-name: Example GmbH
+                  registration-number: HRB 100001 Amtsgericht Braunschweig
+                  registration-number-type: DE_HRB
+                  employer-identification-number: null
+                  entity-type: GmbH
+                  incorporation-date: null
+                  addresses: []
+                  ubos: []
     review-matches:
       value:
         data:

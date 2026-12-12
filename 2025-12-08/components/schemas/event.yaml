@@ -22,9 +22,11 @@ properties:
           - custom.object.processed
       payload:
         description: >-
-          For a Persona-defined event, the entire serialized entity that
-          triggered it. For a custom event, the arbitrary body you supplied when
-          creating it, returned exactly as sent -- its keys are never re-cased.
+          For a Persona-defined event, the serialized entity that triggered it.
+          For a custom event, the arbitrary body you supplied when creating it;
+          its keys are never re-cased. A redacted event without a retained
+          payload returns only the entity type and ID in `data`, or an empty
+          object for a custom event or when the entity cannot be identified.
         type: object
         additionalProperties: true
         properties:
