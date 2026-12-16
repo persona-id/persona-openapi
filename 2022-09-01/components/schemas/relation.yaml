@@ -1,0 +1,120 @@
+type: object
+additionalProperties: false
+required:
+  - type
+  - id
+  - attributes
+  - relationships
+properties:
+  type:
+    type: string
+    const: relation
+  id:
+    type: string
+    description: >-
+      Composite public identifier for the relation in the format
+      `<left-object-id>:<left-key>:<right-key>:<right-object-id>`.
+    examples:
+      - act_ABC123:parent:child:act_XYZ789
+  attributes:
+    type: object
+    additionalProperties: false
+    required:
+      - left-key
+      - right-key
+      - created-at
+      - updated-at
+    properties:
+      left-key:
+        type:
+          - string
+          - 'null'
+        description: Key identifying the left object from the right object's perspective.
+        examples:
+          - parent
+      right-key:
+        type:
+          - string
+          - 'null'
+        description: Key identifying the right object from the left object's perspective.
+        examples:
+          - child
+      direction:
+        type:
+          - string
+          - 'null'
+        description: >-
+          Relationship direction from the source record's perspective (`parent`,
+          `child`, `peer`, or `null` when unspecified). Included only when
+          relation hierarchy is enabled for the organization.
+        examples:
+          - parent
+      fields:
+        type: object
+        additionalProperties: true
+        description: >-
+          Map of relation field keys to typed field values. Included only when
+          relation hierarchy is enabled for the organization.
+      created-at:
+        type: string
+        format: date-time
+        description: Time the relation was created in ISO 8601 format.
+        examples:
+          - '2026-01-15T12:00:00.000Z'
+      updated-at:
+        type: string
+        format: date-time
+        description: Time the relation was last updated in ISO 8601 format.
+        examples:
+          - '2026-01-15T12:05:00.000Z'
+  relationships:
+    type: object
+    additionalProperties: false
+    required:
+      - left-object
+      - right-object
+    properties:
+      left-object:
+        type: object
+        additionalProperties: false
+        required:
+          - data
+        properties:
+          data:
+            type:
+              - object
+              - 'null'
+            additionalProperties: false
+            required:
+              - type
+              - id
+            properties:
+              type:
+                type: string
+                x-polymorphic: true
+                description: Resource type of the left object (`account` or `transaction`).
+              id:
+                type: string
+      right-object:
+        type: object
+        additionalProperties: false
+        required:
+          - data
+        properties:
+          data:
+            type:
+              - object
+              - 'null'
+            additionalProperties: false
+            required:
+              - type
+              - id
+            properties:
+              type:
+                type: string
+                x-polymorphic: true
+                description: >-
+                  Resource type of the right object (`account` or
+                  `transaction`).
+              id:
+                type: string

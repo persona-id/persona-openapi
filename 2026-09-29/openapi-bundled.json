@@ -2679,6 +2679,162 @@
         "x-persona-product": "Accounts"
       }
     },
+    "/accounts/{account-id}/update-relation": {
+      "post": {
+        "description": "Updates relation field values on an existing relation from an Account to a target Account or Transaction. Does not create a relation if the link does not already exist (returns `422`). Requires relation hierarchy to be enabled for your organization (returns `403` when disabled).",
+        "operationId": "accounts-update-relation",
+        "externalDocs": {
+          "description": "Full documentation for this API on the Persona website.",
+          "url": "https://docs.withpersona.com/api-reference/accounts/update-relation"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          },
+          {
+            "$ref": "#/components/parameters/fields-query-parameter"
+          },
+          {
+            "name": "account-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "meta": {
+                    "properties": {
+                      "relation-schema-key": {
+                        "type": "string",
+                        "description": "Key of the relation schema to update. Valid keys are **defined by the relation schemas configured for your organization**, not by this API. A key outside that set is rejected with `No relation schema found for '<key>'`."
+                      },
+                      "target-object-id": {
+                        "type": "string",
+                        "description": "ID of the already-related target Account or Transaction."
+                      },
+                      "fields": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Map of relation field keys to values to merge into the existing relation. Omitted keys are preserved; an explicit `null` value clears that field. Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, invalid values, and write-once violations return `400`."
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "relation-schema-key",
+                      "target-object-id",
+                      "fields"
+                    ]
+                  }
+                },
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "meta"
+                ]
+              },
+              "examples": {
+                "Success": {
+                  "value": {
+                    "meta": {
+                      "relation-schema-key": "child",
+                      "target-object-id": "act_XYZ789",
+                      "fields": {
+                        "role_title": "Beneficial Owner"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/relation"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "Success": {
+                    "$ref": "#/components/examples/relation"
+                  }
+                }
+              }
+            },
+            "description": "This endpoint returns the updated Relation object."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Update a relation on an Account",
+        "tags": [
+          "Accounts"
+        ],
+        "x-persona-product": "Accounts"
+      }
+    },
     "/accounts/{account-id}/run-action": {
       "post": {
         "summary": "Run an account action",
@@ -28653,6 +28809,163 @@
         }
       }
     },
+    "/transactions/{transaction-id}/update-relation": {
+      "post": {
+        "summary": "Update a relation on a Transaction",
+        "tags": [
+          "Transactions"
+        ],
+        "x-persona-product": "Transactions",
+        "description": "Updates relation field values on an existing relation between this Transaction and a target Account or Transaction. Does not create a relation if the link does not already exist (returns `422`). Requires relation hierarchy to be enabled for your organization (returns `403` when disabled).",
+        "operationId": "transactions-update-relation",
+        "externalDocs": {
+          "description": "Full documentation for this API on the Persona website.",
+          "url": "https://docs.withpersona.com/api-reference/transactions/update-relation"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          },
+          {
+            "$ref": "#/components/parameters/fields-query-parameter"
+          },
+          {
+            "name": "transaction-id",
+            "in": "path",
+            "description": "ID of the transaction whose relation will be updated.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "meta": {
+                    "properties": {
+                      "relation-schema-key": {
+                        "type": "string",
+                        "description": "Key of the relation schema to update. Valid keys are **defined by the relation schemas configured for your organization**, not by this API. A key outside that set is rejected with `No relation schema found for '<key>'`."
+                      },
+                      "target-object-id": {
+                        "type": "string",
+                        "description": "ID of the already-related target Account or Transaction."
+                      },
+                      "fields": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Map of relation field keys to values to merge into the existing relation. Omitted keys are preserved; an explicit `null` value clears that field. Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, invalid values, and write-once violations return `400`."
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "relation-schema-key",
+                      "target-object-id",
+                      "fields"
+                    ]
+                  }
+                },
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "meta"
+                ]
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "meta": {
+                      "relation-schema-key": "parent-of",
+                      "target-object-id": "act_ABC123",
+                      "fields": {
+                        "role_title": "Beneficial Owner"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "description": "This endpoint returns the updated Relation object.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "$ref": "#/components/examples/relation"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/relation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        }
+      }
+    },
     "/transactions/{transaction-id}/redact-biometrics": {
       "post": {
         "x-private": true,
@@ -48917,6 +49230,162 @@
                             "snts_ABC123"
                           ]
                         }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "relation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "relationships"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "relation"
+          },
+          "id": {
+            "type": "string",
+            "description": "Composite public identifier for the relation in the format `<left-object-id>:<left-key>:<right-key>:<right-object-id>`.",
+            "examples": [
+              "act_ABC123:parent:child:act_XYZ789"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "left-key",
+              "right-key",
+              "created-at",
+              "updated-at"
+            ],
+            "properties": {
+              "left-key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Key identifying the left object from the right object's perspective.",
+                "examples": [
+                  "parent"
+                ]
+              },
+              "right-key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Key identifying the right object from the left object's perspective.",
+                "examples": [
+                  "child"
+                ]
+              },
+              "direction": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Relationship direction from the source record's perspective (`parent`, `child`, `peer`, or `null` when unspecified). Included only when relation hierarchy is enabled for the organization.",
+                "examples": [
+                  "parent"
+                ]
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Map of relation field keys to typed field values. Included only when relation hierarchy is enabled for the organization."
+              },
+              "created-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time the relation was created in ISO 8601 format.",
+                "examples": [
+                  "2026-01-15T12:00:00.000Z"
+                ]
+              },
+              "updated-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time the relation was last updated in ISO 8601 format.",
+                "examples": [
+                  "2026-01-15T12:05:00.000Z"
+                ]
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "left-object",
+              "right-object"
+            ],
+            "properties": {
+              "left-object": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "x-polymorphic": true,
+                        "description": "Resource type of the left object (`account` or `transaction`)."
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "right-object": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "x-polymorphic": true,
+                        "description": "Resource type of the right object (`account` or `transaction`)."
+                      },
+                      "id": {
+                        "type": "string"
                       }
                     }
                   }
@@ -77312,6 +77781,41 @@
           }
         }
       },
+      "relation": {
+        "value": {
+          "data": {
+            "type": "relation",
+            "id": "act_ABC123:parent:child:act_XYZ789",
+            "attributes": {
+              "left-key": "parent",
+              "right-key": "child",
+              "direction": "parent",
+              "fields": {
+                "role_title": {
+                  "type": "string",
+                  "value": "Beneficial Owner"
+                }
+              },
+              "created-at": "2026-01-15T12:00:00.000Z",
+              "updated-at": "2026-01-15T12:05:00.000Z"
+            },
+            "relationships": {
+              "left-object": {
+                "data": {
+                  "type": "account",
+                  "id": "act_ABC123"
+                }
+              },
+              "right-object": {
+                "data": {
+                  "type": "account",
+                  "id": "act_XYZ789"
+                }
+              }
+            }
+          }
+        }
+      },
       "run-account-action": {
         "summary": "Basic account action trigger",
         "value": {
@@ -100523,6 +101027,11 @@
                             ]
                           }
                         }
+                      },
+                      "meta": {
+                        "type": "object",
+                        "description": "Additional metadata about the error",
+                        "additionalProperties": true
                       }
                     }
                   }

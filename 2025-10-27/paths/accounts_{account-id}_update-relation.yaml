@@ -1,0 +1,112 @@
+post:
+  description: >-
+    Updates relation field values on an existing relation from an Account to a
+    target Account or Transaction. Does not create a relation if the link does
+    not already exist (returns `422`). Requires relation hierarchy to be enabled
+    for your organization (returns `403` when disabled).
+  operationId: accounts-update-relation
+  externalDocs:
+    description: Full documentation for this API on the Persona website.
+    url: https://docs.withpersona.com/api-reference/accounts/update-relation
+  parameters:
+    - $ref: ../components/parameters/key-inflection-header.yaml
+    - $ref: ../components/parameters/idempotency-key-header.yaml
+    - $ref: ../components/parameters/persona-version-header.yaml
+    - $ref: ../components/parameters/fields-query-parameter.yaml
+    - name: account-id
+      in: path
+      required: true
+      schema:
+        type: string
+  requestBody:
+    content:
+      application/json:
+        schema:
+          properties:
+            meta:
+              properties:
+                relation-schema-key:
+                  type: string
+                  description: >-
+                    Key of the relation schema to update. Valid keys are
+                    **defined by the relation schemas configured for your
+                    organization**, not by this API. A key outside that set is
+                    rejected with `No relation schema found for '<key>'`.
+                target-object-id:
+                  type: string
+                  description: ID of the already-related target Account or Transaction.
+                fields:
+                  type: object
+                  additionalProperties: true
+                  description: >-
+                    Map of relation field keys to values to merge into the
+                    existing relation. Omitted keys are preserved; an explicit
+                    `null` value clears that field. Lists and objects are
+                    limited to 100 elements. Deactivated fields, unknown field
+                    keys, invalid values, and write-once violations return
+                    `400`.
+              type: object
+              additionalProperties: false
+              required:
+                - relation-schema-key
+                - target-object-id
+                - fields
+          type: object
+          additionalProperties: false
+          required:
+            - meta
+        examples:
+          Success:
+            value:
+              meta:
+                relation-schema-key: child
+                target-object-id: act_XYZ789
+                fields:
+                  role_title: Beneficial Owner
+  responses:
+    '200':
+      headers:
+        RateLimit-Limit:
+          $ref: ../components/headers/rate-limit-limit.yaml
+        RateLimit-Remaining:
+          $ref: ../components/headers/rate-limit-remaining.yaml
+        RateLimit-Reset:
+          $ref: ../components/headers/rate-limit-reset.yaml
+        Request-Id:
+          $ref: ../components/headers/request-id.yaml
+        Persona-Environment-Id:
+          $ref: ../components/headers/persona-environment-id.yaml
+        Persona-Organization-Id:
+          $ref: ../components/headers/persona-organization-id.yaml
+      content:
+        application/json:
+          schema:
+            properties:
+              data:
+                $ref: ../components/schemas/relation.yaml
+            additionalProperties: false
+            type: object
+            required:
+              - data
+          examples:
+            Success:
+              $ref: ../components/examples/relation.yaml
+      description: This endpoint returns the updated Relation object.
+    '400':
+      $ref: ../components/responses/bad-request.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '403':
+      $ref: ../components/responses/forbidden.yaml
+    '404':
+      $ref: ../components/responses/not-found.yaml
+    '409':
+      $ref: ../components/responses/conflict.yaml
+    '422':
+      $ref: ../components/responses/unprocessable-entity.yaml
+    '429':
+      $ref: ../components/responses/too-many-requests.yaml
+  summary: Update a relation on an Account
+  tags:
+    - Accounts
+  x-persona-product: Accounts
