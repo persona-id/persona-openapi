@@ -1,0 +1,57 @@
+type: object
+additionalProperties: false
+required:
+  - data
+properties:
+  data:
+    type: array
+    minItems: 1
+    maxItems: 100
+    description: >-
+      Ordered list of resources to report as confirmed fraud. At least 1 and at
+      most 100 items per request. Duplicate IDs within a single request fail
+      validation at the item level.
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          minLength: 1
+          description: Token of the target resource in the current environment.
+          examples:
+            - txn_7fG2kLp9QrStUvWxYz123456
+        type:
+          type: string
+          x-polymorphic: true
+          description: Optional JSON:API resource type matching the collection endpoint.
+          examples:
+            - transaction
+        attributes:
+          type: object
+          additionalProperties: false
+          description: Optional fraud escalation details for this item.
+          properties:
+            description:
+              type:
+                - string
+                - 'null'
+              maxLength: 255
+              description: >-
+                Optional human-readable description or reason for reporting
+                confirmed fraud (maximum 255 characters).
+              examples:
+                - Confirmed via issuer chargeback
+            escalated-at:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: >-
+                Optional ISO 8601 timestamp when fraud was confirmed or
+                escalated. Cannot be in the future; defaults to the current
+                server time.
+              examples:
+                - '2026-12-15T05:00:00.000Z'

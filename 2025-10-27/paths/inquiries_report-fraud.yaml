@@ -1,0 +1,79 @@
+post:
+  description: >-
+    Reports confirmed fraud for up to 100 Inquiries in the current environment
+    by persisting a high-risk fraud escalation for each valid Inquiry. Requires
+    the `inquiry.write` permission. No product events or webhooks are emitted.
+    Each item is processed independently and returned in request order with
+    per-item status, fraud escalation state, and errors.
+  operationId: report-fraud-on-inquiries
+  parameters:
+    - $ref: ../components/parameters/key-inflection-header.yaml
+    - $ref: ../components/parameters/idempotency-key-header.yaml
+    - $ref: ../components/parameters/persona-version-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        examples:
+          Default:
+            value:
+              data:
+                - id: inq_7fG2kLp9QrStUvWxYz123456
+                  attributes:
+                    description: Confirmed synthetic identity
+                    escalated-at: '2026-12-15T05:15:00.000Z'
+        schema:
+          $ref: ../components/schemas/batch-report-fraud-request-body.yaml
+  responses:
+    '200':
+      headers:
+        RateLimit-Limit:
+          $ref: ../components/headers/rate-limit-limit.yaml
+        RateLimit-Remaining:
+          $ref: ../components/headers/rate-limit-remaining.yaml
+        RateLimit-Reset:
+          $ref: ../components/headers/rate-limit-reset.yaml
+        Request-Id:
+          $ref: ../components/headers/request-id.yaml
+        Persona-Environment-Id:
+          $ref: ../components/headers/persona-environment-id.yaml
+        Persona-Organization-Id:
+          $ref: ../components/headers/persona-organization-id.yaml
+      content:
+        application/json:
+          examples:
+            Success:
+              value:
+                data:
+                  - index: 0
+                    id: inq_7fG2kLp9QrStUvWxYz123456
+                    type: inquiry
+                    status: succeeded
+                    fraud:
+                      escalated-risk-level: high
+                      escalated-at: '2026-12-15T05:15:00.000Z'
+                      description: Confirmed synthetic identity
+                    errors: []
+                meta:
+                  total-count: 1
+                  succeeded-count: 1
+                  failed-count: 0
+          schema:
+            $ref: ../components/schemas/batch-report-fraud-response-body.yaml
+      description: Per-item fraud report results for Inquiries.
+    '400':
+      $ref: ../components/responses/bad-request.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '403':
+      $ref: ../components/responses/forbidden.yaml
+    '409':
+      $ref: ../components/responses/conflict.yaml
+    '422':
+      $ref: ../components/responses/unprocessable-entity.yaml
+    '429':
+      $ref: ../components/responses/too-many-requests.yaml
+  summary: Report fraud on Inquiries
+  tags:
+    - Inquiries
+  x-persona-product: Inquiries

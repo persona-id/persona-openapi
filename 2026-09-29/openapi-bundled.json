@@ -796,6 +796,128 @@
         "x-persona-product": "Accounts"
       }
     },
+    "/accounts/report-fraud": {
+      "post": {
+        "description": "Reports confirmed fraud for up to 100 Accounts in the current environment by persisting a high-risk fraud escalation for each valid Account. Requires the `account.write` permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "report-fraud-on-accounts",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "act_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed account takeover",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/batch-report-fraud-request-body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "act_7fG2kLp9QrStUvWxYz123456",
+                          "type": "account",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed account takeover"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/batch-report-fraud-response-body"
+                }
+              }
+            },
+            "description": "Per-item fraud report results for Accounts."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Report fraud on Accounts",
+        "tags": [
+          "Accounts"
+        ],
+        "x-persona-product": "Accounts"
+      }
+    },
     "/accounts/{account-id}": {
       "delete": {
         "description": "Permanently deletes personally identifiable information (PII) for an Account and all associated Inquiries, Verifications and Reports. The response indicates a successful redaction of the Account. Redaction of the Account's associated child objects is done asynchronously and may take  some time before all associated child objects are fully redacted. **This action cannot be undone**.\n\nThis endpoint can be used to comply with privacy regulations such as GDPR / CCPA or to enforce data privacy.\n\nNote: An account is still updatable after redaction. If you want to delete data continuously, please reach out to us to help you setup a retention policy.",
@@ -13037,6 +13159,128 @@
           }
         },
         "summary": "Create an Inquiry",
+        "tags": [
+          "Inquiries"
+        ],
+        "x-persona-product": "Inquiries"
+      }
+    },
+    "/inquiries/report-fraud": {
+      "post": {
+        "description": "Reports confirmed fraud for up to 100 Inquiries in the current environment by persisting a high-risk fraud escalation for each valid Inquiry. Requires the `inquiry.write` permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "report-fraud-on-inquiries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "inq_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed synthetic identity",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/batch-report-fraud-request-body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "inq_7fG2kLp9QrStUvWxYz123456",
+                          "type": "inquiry",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed synthetic identity"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/batch-report-fraud-response-body"
+                }
+              }
+            },
+            "description": "Per-item fraud report results for Inquiries."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Report fraud on Inquiries",
         "tags": [
           "Inquiries"
         ],
@@ -27178,6 +27422,128 @@
         }
       }
     },
+    "/transactions/report-fraud": {
+      "post": {
+        "description": "Reports confirmed fraud for up to 100 Transactions in the current environment by persisting a high-risk fraud escalation for each valid Transaction. Requires the `txn.write` permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "report-fraud-on-transactions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "txn_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed issuer chargeback",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/batch-report-fraud-request-body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "txn_7fG2kLp9QrStUvWxYz123456",
+                          "type": "transaction",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed issuer chargeback"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/batch-report-fraud-response-body"
+                }
+              }
+            },
+            "description": "Per-item fraud report results for Transactions."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Report fraud on Transactions",
+        "tags": [
+          "Transactions"
+        ],
+        "x-persona-product": "Transactions"
+      }
+    },
     "/transactions/{transaction-id}": {
       "delete": {
         "summary": "Redact a Transaction",
@@ -31085,6 +31451,128 @@
         "x-persona-product": "Verifications"
       }
     },
+    "/verifications/report-fraud": {
+      "post": {
+        "description": "Reports confirmed fraud for up to 100 Verifications in the current environment by persisting a high-risk fraud escalation for each valid Verification. Requires the `verification.write` permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "report-fraud-on-verifications",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "ver_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed forged document",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/batch-report-fraud-request-body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "ver_7fG2kLp9QrStUvWxYz123456",
+                          "type": "verification/government-id",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed forged document"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/batch-report-fraud-response-body"
+                }
+              }
+            },
+            "description": "Per-item fraud report results for Verifications."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Report fraud on Verifications",
+        "tags": [
+          "Verifications"
+        ],
+        "x-persona-product": "Verifications"
+      }
+    },
     "/verifications/{verification-id}": {
       "get": {
         "description": "Retrieves the details of an existing Verification.",
@@ -33185,7 +33673,7 @@
     },
     "/workflows/{workflow-id}/trigger": {
       "post": {
-        "description": "Creates a new Workflow Run.\n\nNote: The payload is arbitrary and defined by the Workflow version trigger schema.",
+        "description": "Creates a new Workflow Run.\n\nA successful response means Persona accepted the request, validated `fields` against the\ntrigger payload schema of the Workflow Version that will run (when configured), and created\nthe Workflow Run. It does not mean the Workflow has finished: the Workflow's steps execute\nasynchronously after the response is returned, so the response does not wait for them or\nreport their final outcome, and the returned `status` is not a completion guarantee.\n\nTo check whether the run has completed, use [Retrieve a Workflow Run](https://docs.withpersona.com/api-reference/workflows/retrieve-a-workflow-run)\nwith the returned `id`.\n\nNote: The payload is arbitrary and defined by the Workflow version trigger schema.\n",
         "operationId": "create-a-workflow-run",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
@@ -33334,7 +33822,7 @@
                 }
               }
             },
-            "description": "This endpoint returns a Workflow object."
+            "description": "This endpoint returns a Workflow Run object."
           },
           "400": {
             "$ref": "#/components/responses/bad-request"
@@ -42228,6 +42716,96 @@
         }
       }
     },
+    "report/email-address.redacted": {
+      "post": {
+        "operationId": "webhook-report-email-address-redacted",
+        "summary": "Email address report redacted",
+        "description": "Webhook for the `report/email-address.redacted` event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).\n\nSent once upon successful, persisted completion of redacting an email address report (including workflow-initiated redactions). No event is emitted when redaction is initiated, if redaction fails or rolls back, or when redacting a report that is already redacted.\n\n### Opting in\n\nSubscribe to `report/email-address.redacted` on any webhook endpoint via the Dashboard or the Webhooks API. Deliveries use standard Persona webhook signing (`Persona-Signature`), delivery, and retry semantics.\n\n### Privacy and payload scope\n\nTo avoid re-exposing redacted data, this event uses a strict minimal payload containing only the event metadata (`id`, `name`, `created-at`), report identifier and type (`id`, `report/email-address`), and `redacted-at` timestamp. Email addresses, domains, vendor results, risk or age signals, other PII, `relationships`, and `included` objects are never serialized — even when related-object inclusion is enabled on the webhook.",
+        "tags": [
+          "Report events"
+        ],
+        "x-persona-product": "Reports",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/persona-signature-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-webhook-attempts-made"
+          },
+          {
+            "$ref": "#/components/parameters/persona-webhook-attempts-left"
+          },
+          {
+            "$ref": "#/components/parameters/persona-webhook-first-attempted-at"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "unevaluatedProperties": false,
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/webhook-body-shared-data"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "attributes": {
+                            "unevaluatedProperties": false,
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "const": "report/email-address.redacted"
+                                  },
+                                  "payload": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "data"
+                                    ],
+                                    "properties": {
+                                      "data": {
+                                        "$ref": "#/components/schemas/report-email-address-redacted"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "$ref": "#/components/schemas/webhook-body-shared-attributes"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "Example Body": {
+                  "$ref": "#/components/examples/report-email-address-redacted-webhook-body"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/success"
+          }
+        }
+      }
+    },
     "report/phone-number.ready": {
       "post": {
         "operationId": "webhook-report-phone-number-ready",
@@ -48852,6 +49430,255 @@
           ]
         }
       },
+      "batch-report-fraud-request-body": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "Ordered list of resources to report as confirmed fraud. At least 1 and at most 100 items per request. Duplicate IDs within a single request fail validation at the item level.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Token of the target resource in the current environment.",
+                  "examples": [
+                    "txn_7fG2kLp9QrStUvWxYz123456"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "x-polymorphic": true,
+                  "description": "Optional JSON:API resource type matching the collection endpoint.",
+                  "examples": [
+                    "transaction"
+                  ]
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "Optional fraud escalation details for this item.",
+                  "properties": {
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 255,
+                      "description": "Optional human-readable description or reason for reporting confirmed fraud (maximum 255 characters).",
+                      "examples": [
+                        "Confirmed via issuer chargeback"
+                      ]
+                    },
+                    "escalated-at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "description": "Optional ISO 8601 timestamp when fraud was confirmed or escalated. Cannot be in the future; defaults to the current server time.",
+                      "examples": [
+                        "2026-12-15T05:00:00.000Z"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "batch-report-fraud-response-body": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "Per-item fraud report outcomes in the same order as the request `data` array.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "index",
+                "id",
+                "type",
+                "status",
+                "fraud",
+                "errors"
+              ],
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Zero-based position of the item in the request `data` array.",
+                  "examples": [
+                    0
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Target resource ID echoed from the request item, or `null` if missing.",
+                  "examples": [
+                    "txn_7fG2kLp9QrStUvWxYz123456"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "x-polymorphic": true,
+                  "description": "JSON:API resource type of the target resource.",
+                  "examples": [
+                    "transaction"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Outcome for this item (`succeeded` or `failed`). Do not assume this is a static enumeration; Persona may add new values in the future without a versioned update.",
+                  "examples": [
+                    "succeeded"
+                  ]
+                },
+                "fraud": {
+                  "description": "Persisted fraud escalation state for this resource, or `null` when the item failed.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "escalated-risk-level",
+                    "escalated-at",
+                    "description"
+                  ],
+                  "properties": {
+                    "escalated-risk-level": {
+                      "type": "string",
+                      "description": "Risk level recorded on the fraud escalation (`high` for confirmed fraud reports).",
+                      "examples": [
+                        "high"
+                      ]
+                    },
+                    "escalated-at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "ISO 8601 timestamp recorded on the fraud escalation.",
+                      "examples": [
+                        "2026-12-15T05:15:00.000Z"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Description recorded on the fraud escalation, or `null` if omitted.",
+                      "examples": [
+                        "Confirmed via issuer chargeback"
+                      ]
+                    }
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "description": "Item-level errors when `status` is `failed`; empty array when `succeeded`.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "code",
+                      "title",
+                      "details",
+                      "source",
+                      "meta"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "details": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "pointer"
+                        ],
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "meta": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "category"
+                        ],
+                        "properties": {
+                          "category": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total-count",
+              "succeeded-count",
+              "failed-count"
+            ],
+            "properties": {
+              "total-count": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Total number of items in the request batch."
+              },
+              "succeeded-count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of items that succeeded."
+              },
+              "failed-count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of items that failed."
+              }
+            }
+          }
+        }
+      },
       "schema": {
         "properties": {
           "data": {
@@ -54176,9 +55003,6 @@
                   "type": "string",
                   "example": "Adverse Media"
                 },
-                "token": {
-                  "type": "string"
-                },
                 "types": {
                   "type": "array",
                   "items": {
@@ -54339,9 +55163,6 @@
                               "name": {
                                 "type": "string",
                                 "example": "Adverse Media"
-                              },
-                              "token": {
-                                "type": "string"
                               },
                               "types": {
                                 "type": "array",
@@ -64982,6 +65803,649 @@
           }
         }
       },
+      "report-screening": {
+        "title": "Screening Report",
+        "description": "A Screening Report",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "report/screening"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the report",
+            "example": "rep_7WNzPaNcroBKLarNHBjYDLAp"
+          },
+          "attributes": {
+            "unevaluatedProperties": false,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/report-shared-attributes"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "description": "The input search parameters used for this report",
+                    "properties": {
+                      "name-first": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input first name of the search individual",
+                        "example": "Joe"
+                      },
+                      "name-middle": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input middle name of the search individual",
+                        "example": "N"
+                      },
+                      "name-last": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input last name of the search individual",
+                        "example": "Doe"
+                      },
+                      "term": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input combined term used for searching (first + middle + last name)",
+                        "example": "Joe N Doe"
+                      },
+                      "birthdate": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input DOB in YYYY-MM-DD format",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "example": "1991-10-07"
+                      },
+                      "formation-date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date",
+                        "description": "Optional business formation date. Business adverse-media articles published before this date are excluded when the report is processed. Articles on this date and undated articles remain eligible under other configured filters. This date is separate from the date used for identity matching. Returns null when unset, with no formation-date cutoff applied.",
+                        "example": "2000-01-01"
+                      },
+                      "address-street-1": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The first line of the input search address",
+                        "example": "1 Persona Way"
+                      },
+                      "address-street-2": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The second line of the input search address",
+                        "example": "Suite 100"
+                      },
+                      "address-city": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The city of the input search address",
+                        "example": "San Francisco"
+                      },
+                      "address-subdivision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The state or subdivision of the input search address",
+                        "example": "CA"
+                      },
+                      "address-postal-code": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The postal code of the input search address",
+                        "example": "94103"
+                      },
+                      "address-country-code": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The country of the input search address, in alpha2 format",
+                        "example": "US"
+                      },
+                      "email": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input email address of the search individual",
+                        "example": "joe.doe@example.com"
+                      },
+                      "identification-number": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The input government ID number of the search individual",
+                        "example": "123456789"
+                      }
+                    }
+                  },
+                  "screening-coverage": {
+                    "type": "array",
+                    "description": "The screening coverage configured on this report's template version (e.g. `person_watchlist`, `business_watchlist`, `politically_exposed_person`, `person_adverse_media`, `business_adverse_media`).\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update.",
+                    "items": {
+                      "type": "string",
+                      "example": "person_watchlist"
+                    }
+                  },
+                  "matched-screening-types": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update.",
+                    "items": {
+                      "type": "string",
+                      "example": "sanction"
+                    }
+                  },
+                  "matched-records": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "The records that matched from the search input, across all configured screening types",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "token": {
+                          "type": "string",
+                          "example": "scrre_7WNzPaNcroBKLarNHBjYDLAp"
+                        },
+                        "matched": {
+                          "type": "boolean"
+                        },
+                        "created-at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2023-09-13T22:08:56.618Z"
+                        },
+                        "reviewed-at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time",
+                          "example": "2023-09-14T18:02:11.000Z"
+                        },
+                        "review-status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Possible values:\n- pending\n- indeterminate\n- true_positive\n- false_positive\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update."
+                        },
+                        "risk-level": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Possible values:\n- material\n- immaterial\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update.",
+                          "example": "material"
+                        },
+                        "present-in-last-run": {
+                          "type": "boolean",
+                          "description": "Whether this record was present in the most recent run of the report"
+                        },
+                        "notify-on-change": {
+                          "type": "boolean"
+                        },
+                        "record-types": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "person"
+                          }
+                        },
+                        "names": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "primary_name"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Jonathan Doe"
+                              }
+                            }
+                          }
+                        },
+                        "birthdates": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "start": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "1964-07-01"
+                              },
+                              "end": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2018-07-01"
+                              }
+                            }
+                          }
+                        },
+                        "locations": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "address-street-1": {
+                                "type": "string"
+                              },
+                              "address-street-2": {
+                                "type": "string"
+                              },
+                              "address-city": {
+                                "type": "string"
+                              },
+                              "address-subdivision": {
+                                "type": "string"
+                              },
+                              "address-postal-code": {
+                                "type": "string"
+                              },
+                              "address-country-code": {
+                                "type": "string",
+                                "example": "US"
+                              },
+                              "type": {
+                                "type": "string",
+                                "example": "birthplace"
+                              }
+                            }
+                          }
+                        },
+                        "sexes": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string",
+                            "example": "male"
+                          }
+                        },
+                        "emails": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string",
+                            "example": "joe.doe@example.com"
+                          }
+                        },
+                        "identifications": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "example": "passport"
+                              },
+                              "number": {
+                                "type": "string"
+                              },
+                              "country-code": {
+                                "type": "string",
+                                "example": "KP"
+                              },
+                              "issue-date": {
+                                "type": "string"
+                              },
+                              "expiration-date": {
+                                "type": "string"
+                              },
+                              "comment": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "details": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "value": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "listings": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "token": {
+                                "type": "string",
+                                "example": "scatr_7WNzPaNcroBKLarNHBjYDLAp"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "OFAC - Specially Designated Nationals (SDN) List"
+                              },
+                              "type": {
+                                "type": "string",
+                                "example": "sanction"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              },
+                              "created-at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "deactivated-at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "reviewed-at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "review-status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "positions": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "example": "Minister of Foreign Affairs"
+                              },
+                              "country-code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "KP"
+                              },
+                              "classes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "topics": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "active": {
+                                "type": "boolean"
+                              },
+                              "created-at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "deactivated-at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "reviewed-at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "date-time"
+                              },
+                              "review-status": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "pep-classes": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "pep-roles": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "topics": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "articles": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "snippet": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "source": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "primary-source": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "language": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "categories": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "perpetrators": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "type": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "victims": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "type": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "publish-date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/report-shared-relationships"
+          }
+        }
+      },
       "selfie": {
         "type": "object",
         "additionalProperties": false,
@@ -69025,6 +70489,7 @@
               "report/politically-exposed-person": "#/components/schemas/report-politically-exposed-person",
               "report/profile": "#/components/schemas/report-profile",
               "report/profile-non-authoritative": "#/components/schemas/report-profile-non-authoritative",
+              "report/screening": "#/components/schemas/report-screening",
               "report/integration/sentilink-scores": "#/components/schemas/report-sentilink-scores",
               "report/social-media": "#/components/schemas/report-social-media",
               "report/synthetic": "#/components/schemas/report-synthetic",
@@ -69163,6 +70628,9 @@
             },
             {
               "$ref": "#/components/schemas/report-profile-non-authoritative"
+            },
+            {
+              "$ref": "#/components/schemas/report-screening"
             },
             {
               "$ref": "#/components/schemas/report-sentilink-scores"
@@ -71518,641 +72986,6 @@
                 "example": 60
               }
             }
-          }
-        }
-      },
-      "report-screening": {
-        "title": "Screening Report",
-        "description": "A Screening Report",
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "report/screening"
-          },
-          "id": {
-            "type": "string",
-            "description": "The ID of the report",
-            "example": "rep_7WNzPaNcroBKLarNHBjYDLAp"
-          },
-          "attributes": {
-            "unevaluatedProperties": false,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/report-shared-attributes"
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "query": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
-                    "additionalProperties": false,
-                    "description": "The input search parameters used for this report",
-                    "properties": {
-                      "name-first": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input first name of the search individual",
-                        "example": "Joe"
-                      },
-                      "name-middle": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input middle name of the search individual",
-                        "example": "N"
-                      },
-                      "name-last": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input last name of the search individual",
-                        "example": "Doe"
-                      },
-                      "term": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input combined term used for searching (first + middle + last name)",
-                        "example": "Joe N Doe"
-                      },
-                      "birthdate": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input DOB in YYYY-MM-DD format",
-                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-                        "example": "1991-10-07"
-                      },
-                      "formation-date": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "format": "date",
-                        "description": "Optional business formation date. Business adverse-media articles published before this date are excluded when the report is processed. Articles on this date and undated articles remain eligible under other configured filters. This date is separate from the date used for identity matching. Returns null when unset, with no formation-date cutoff applied.",
-                        "example": "2000-01-01"
-                      },
-                      "address-street-1": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The first line of the input search address",
-                        "example": "1 Persona Way"
-                      },
-                      "address-street-2": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The second line of the input search address",
-                        "example": "Suite 100"
-                      },
-                      "address-city": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The city of the input search address",
-                        "example": "San Francisco"
-                      },
-                      "address-subdivision": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The state or subdivision of the input search address",
-                        "example": "CA"
-                      },
-                      "address-postal-code": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The postal code of the input search address",
-                        "example": "94103"
-                      },
-                      "address-country-code": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The country of the input search address, in alpha2 format",
-                        "example": "US"
-                      },
-                      "email": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input email address of the search individual",
-                        "example": "joe.doe@example.com"
-                      },
-                      "identification-number": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
-                        "description": "The input government ID number of the search individual",
-                        "example": "123456789"
-                      }
-                    }
-                  },
-                  "matched-screening-types": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
-                    "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update.",
-                    "items": {
-                      "type": "string",
-                      "example": "sanction"
-                    }
-                  },
-                  "matched-records": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
-                    "description": "The records that matched from the search input, across all configured screening types",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "token": {
-                          "type": "string",
-                          "example": "scrre_7WNzPaNcroBKLarNHBjYDLAp"
-                        },
-                        "matched": {
-                          "type": "boolean"
-                        },
-                        "created-at": {
-                          "type": "string",
-                          "format": "date-time",
-                          "example": "2023-09-13T22:08:56.618Z"
-                        },
-                        "reviewed-at": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
-                          "format": "date-time",
-                          "example": "2023-09-14T18:02:11.000Z"
-                        },
-                        "review-status": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
-                          "description": "Possible values:\n- pending\n- indeterminate\n- true_positive\n- false_positive\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update."
-                        },
-                        "risk-level": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
-                          "description": "Possible values:\n- material\n- immaterial\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update.",
-                          "example": "material"
-                        },
-                        "present-in-last-run": {
-                          "type": "boolean",
-                          "description": "Whether this record was present in the most recent run of the report"
-                        },
-                        "notify-on-change": {
-                          "type": "boolean"
-                        },
-                        "record-types": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "example": "person"
-                          }
-                        },
-                        "names": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "type": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "primary_name"
-                              },
-                              "name": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "Jonathan Doe"
-                              }
-                            }
-                          }
-                        },
-                        "birthdates": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "start": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "1964-07-01"
-                              },
-                              "end": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "2018-07-01"
-                              }
-                            }
-                          }
-                        },
-                        "locations": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "address-street-1": {
-                                "type": "string"
-                              },
-                              "address-street-2": {
-                                "type": "string"
-                              },
-                              "address-city": {
-                                "type": "string"
-                              },
-                              "address-subdivision": {
-                                "type": "string"
-                              },
-                              "address-postal-code": {
-                                "type": "string"
-                              },
-                              "address-country-code": {
-                                "type": "string",
-                                "example": "US"
-                              },
-                              "type": {
-                                "type": "string",
-                                "example": "birthplace"
-                              }
-                            }
-                          }
-                        },
-                        "sexes": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "string",
-                            "example": "male"
-                          }
-                        },
-                        "emails": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "string",
-                            "example": "joe.doe@example.com"
-                          }
-                        },
-                        "identifications": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "type": {
-                                "type": "string",
-                                "example": "passport"
-                              },
-                              "number": {
-                                "type": "string"
-                              },
-                              "country-code": {
-                                "type": "string",
-                                "example": "KP"
-                              },
-                              "issue-date": {
-                                "type": "string"
-                              },
-                              "expiration-date": {
-                                "type": "string"
-                              },
-                              "comment": {
-                                "type": "string"
-                              }
-                            }
-                          }
-                        },
-                        "details": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "type": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "value": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        "listings": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "token": {
-                                "type": "string",
-                                "example": "scatr_7WNzPaNcroBKLarNHBjYDLAp"
-                              },
-                              "name": {
-                                "type": "string",
-                                "example": "OFAC - Specially Designated Nationals (SDN) List"
-                              },
-                              "type": {
-                                "type": "string",
-                                "example": "sanction"
-                              },
-                              "url": {
-                                "type": "string"
-                              },
-                              "active": {
-                                "type": "boolean"
-                              },
-                              "created-at": {
-                                "type": "string",
-                                "format": "date-time"
-                              },
-                              "deactivated-at": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "format": "date-time"
-                              },
-                              "reviewed-at": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "format": "date-time"
-                              },
-                              "review-status": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        "positions": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "name": {
-                                "type": "string",
-                                "example": "Minister of Foreign Affairs"
-                              },
-                              "country-code": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "KP"
-                              },
-                              "classes": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "topics": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "active": {
-                                "type": "boolean"
-                              },
-                              "created-at": {
-                                "type": "string",
-                                "format": "date-time"
-                              },
-                              "deactivated-at": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "format": "date-time"
-                              },
-                              "reviewed-at": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "format": "date-time"
-                              },
-                              "review-status": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        "pep-classes": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "pep-roles": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "topics": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "articles": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "properties": {
-                              "title": {
-                                "type": "string"
-                              },
-                              "snippet": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "source": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "primary-source": {
-                                "type": [
-                                  "boolean",
-                                  "null"
-                                ]
-                              },
-                              "url": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "language": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "categories": {
-                                "type": [
-                                  "array",
-                                  "null"
-                                ],
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "perpetrators": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "additionalProperties": false,
-                                  "properties": {
-                                    "name": {
-                                      "type": [
-                                        "string",
-                                        "null"
-                                      ]
-                                    },
-                                    "type": {
-                                      "type": [
-                                        "string",
-                                        "null"
-                                      ]
-                                    }
-                                  }
-                                }
-                              },
-                              "victims": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "additionalProperties": false,
-                                  "properties": {
-                                    "name": {
-                                      "type": [
-                                        "string",
-                                        "null"
-                                      ]
-                                    },
-                                    "type": {
-                                      "type": [
-                                        "string",
-                                        "null"
-                                      ]
-                                    }
-                                  }
-                                }
-                              },
-                              "publish-date": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          },
-          "relationships": {
-            "$ref": "#/components/schemas/report-shared-relationships"
           }
         }
       },
@@ -76129,6 +76962,7 @@
                     "report/custom-list.ready",
                     "report/email-address.errored",
                     "report/email-address.ready",
+                    "report/email-address.redacted",
                     "report/finra-broker-check.errored",
                     "report/finra-broker-check.ready",
                     "report/kyckr-business-lookup.errored",
@@ -77280,6 +78114,46 @@
               "$ref": "#/components/schemas/importer-pipeline"
             }
           ]
+        }
+      },
+      "report-email-address-redacted": {
+        "type": "object",
+        "description": "Minimal redacted email address report payload emitted by the `report/email-address.redacted` webhook event. Contains only the report type, report identifier, and redaction timestamp. No email address, domain, vendor outputs, risk or age signals, PII, `relationships`, or `included` objects are serialized.",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id",
+          "attributes"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "report/email-address"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the redacted Report. Starts with `rep_`.",
+            "examples": [
+              "rep_xLnE9n9YGvxCDo3Ci42mnoBN"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "redacted-at"
+            ],
+            "properties": {
+              "redacted-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Datetime when the email address report was redacted.",
+                "examples": [
+                  "2024-02-15T23:55:00.000Z"
+                ]
+              }
+            }
+          }
         }
       },
       "webhook-body-empty-context": {
@@ -81321,6 +82195,9 @@
                 "email": null,
                 "identification-number": null
               },
+              "screening-coverage": [
+                "person_watchlist"
+              ],
               "matched-screening-types": [
                 "sanction"
               ],
@@ -95880,6 +96757,27 @@
           }
         }
       },
+      "report-email-address-redacted-webhook-body": {
+        "value": {
+          "data": {
+            "type": "event",
+            "id": "evt_fv5UkKutsLJYyysmwXWawjrL",
+            "attributes": {
+              "name": "report/email-address.redacted",
+              "payload": {
+                "data": {
+                  "type": "report/email-address",
+                  "id": "rep_xLnE9n9YGvxCDo3Ci42mnoBN",
+                  "attributes": {
+                    "redacted-at": "2024-02-15T23:55:00.000Z"
+                  }
+                }
+              },
+              "created-at": "2024-02-15T23:55:00.123Z"
+            }
+          }
+        }
+      },
       "report-phone-number-ready-webhook-body": {
         "value": {
           "data": {
@@ -96597,6 +97495,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [],
                     "matched-records": []
                   },
@@ -96675,6 +97576,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [
                       "sanction"
                     ],
@@ -96818,6 +97722,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [
                       "sanction"
                     ],
@@ -96954,6 +97861,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [],
                     "matched-records": []
                   },

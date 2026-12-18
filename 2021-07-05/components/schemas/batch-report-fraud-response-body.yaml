@@ -1,0 +1,145 @@
+type: object
+additionalProperties: false
+required:
+  - data
+  - meta
+properties:
+  data:
+    type: array
+    description: >-
+      Per-item fraud report outcomes in the same order as the request `data`
+      array.
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - index
+        - id
+        - type
+        - status
+        - fraud
+        - errors
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          description: Zero-based position of the item in the request `data` array.
+          examples:
+            - 0
+        id:
+          type:
+            - string
+            - 'null'
+          description: >-
+            Target resource ID echoed from the request item, or `null` if
+            missing.
+          examples:
+            - txn_7fG2kLp9QrStUvWxYz123456
+        type:
+          type: string
+          x-polymorphic: true
+          description: JSON:API resource type of the target resource.
+          examples:
+            - transaction
+        status:
+          type: string
+          description: >-
+            Outcome for this item (`succeeded` or `failed`). Do not assume this
+            is a static enumeration; Persona may add new values in the future
+            without a versioned update.
+          examples:
+            - succeeded
+        fraud:
+          description: >-
+            Persisted fraud escalation state for this resource, or `null` when
+            the item failed.
+          type:
+            - object
+            - 'null'
+          additionalProperties: false
+          required:
+            - escalated-risk-level
+            - escalated-at
+            - description
+          properties:
+            escalated-risk-level:
+              type: string
+              description: >-
+                Risk level recorded on the fraud escalation (`high` for
+                confirmed fraud reports).
+              examples:
+                - high
+            escalated-at:
+              type: string
+              format: date-time
+              description: ISO 8601 timestamp recorded on the fraud escalation.
+              examples:
+                - '2026-12-15T05:15:00.000Z'
+            description:
+              type:
+                - string
+                - 'null'
+              description: >-
+                Description recorded on the fraud escalation, or `null` if
+                omitted.
+              examples:
+                - Confirmed via issuer chargeback
+        errors:
+          type: array
+          description: >-
+            Item-level errors when `status` is `failed`; empty array when
+            `succeeded`.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - code
+              - title
+              - details
+              - source
+              - meta
+            properties:
+              code:
+                type: string
+              title:
+                type: string
+              details:
+                type: string
+              source:
+                type: object
+                additionalProperties: false
+                required:
+                  - pointer
+                properties:
+                  pointer:
+                    type: string
+              meta:
+                type: object
+                additionalProperties: false
+                required:
+                  - category
+                properties:
+                  category:
+                    type: string
+                  reason:
+                    type: string
+  meta:
+    type: object
+    additionalProperties: false
+    required:
+      - total-count
+      - succeeded-count
+      - failed-count
+    properties:
+      total-count:
+        type: integer
+        minimum: 1
+        description: Total number of items in the request batch.
+      succeeded-count:
+        type: integer
+        minimum: 0
+        description: Number of items that succeeded.
+      failed-count:
+        type: integer
+        minimum: 0
+        description: Number of items that failed.

@@ -1,6 +1,28 @@
 post:
-  description: >-
+  description: >
     Creates a new Workflow Run.
+
+
+    A successful response means Persona accepted the request, validated `fields`
+    against the
+
+    trigger payload schema of the Workflow Version that will run (when
+    configured), and created
+
+    the Workflow Run. It does not mean the Workflow has finished: the Workflow's
+    steps execute
+
+    asynchronously after the response is returned, so the response does not wait
+    for them or
+
+    report their final outcome, and the returned `status` is not a completion
+    guarantee.
+
+
+    To check whether the run has completed, use [Retrieve a Workflow
+    Run](https://docs.withpersona.com/api-reference/workflows/retrieve-a-workflow-run)
+
+    with the returned `id`.
 
 
     Note: The payload is arbitrary and defined by the Workflow version trigger
@@ -106,7 +128,7 @@ post:
             additionalProperties: false
             required:
               - data
-      description: This endpoint returns a Workflow object.
+      description: This endpoint returns a Workflow Run object.
     '400':
       $ref: ../components/responses/bad-request.yaml
     '401':

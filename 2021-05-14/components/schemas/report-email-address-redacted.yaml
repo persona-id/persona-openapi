@@ -1,0 +1,33 @@
+type: object
+description: >-
+  Minimal redacted email address report payload emitted by the
+  `report/email-address.redacted` webhook event. Contains only the report type,
+  report identifier, and redaction timestamp. No email address, domain, vendor
+  outputs, risk or age signals, PII, `relationships`, or `included` objects are
+  serialized.
+additionalProperties: false
+required:
+  - type
+  - id
+  - attributes
+properties:
+  type:
+    type: string
+    const: report/email-address
+  id:
+    type: string
+    description: Unique identifier for the redacted Report. Starts with `rep_`.
+    examples:
+      - rep_xLnE9n9YGvxCDo3Ci42mnoBN
+  attributes:
+    type: object
+    additionalProperties: false
+    required:
+      - redacted-at
+    properties:
+      redacted-at:
+        type: string
+        format: date-time
+        description: Datetime when the email address report was redacted.
+        examples:
+          - '2024-02-15T23:55:00.000Z'

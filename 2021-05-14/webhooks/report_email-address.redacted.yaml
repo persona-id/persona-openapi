@@ -1,0 +1,79 @@
+post:
+  operationId: webhook-report-email-address-redacted
+  summary: Email address report redacted
+  description: >-
+    Webhook for the `report/email-address.redacted` event. For more info see
+    [Webhooks Overview](https://docs.withpersona.com/webhooks).
+
+
+    Sent once upon successful, persisted completion of redacting an email
+    address report (including workflow-initiated redactions). No event is
+    emitted when redaction is initiated, if redaction fails or rolls back, or
+    when redacting a report that is already redacted.
+
+
+    ### Opting in
+
+
+    Subscribe to `report/email-address.redacted` on any webhook endpoint via the
+    Dashboard or the Webhooks API. Deliveries use standard Persona webhook
+    signing (`Persona-Signature`), delivery, and retry semantics.
+
+
+    ### Privacy and payload scope
+
+
+    To avoid re-exposing redacted data, this event uses a strict minimal payload
+    containing only the event metadata (`id`, `name`, `created-at`), report
+    identifier and type (`id`, `report/email-address`), and `redacted-at`
+    timestamp. Email addresses, domains, vendor results, risk or age signals,
+    other PII, `relationships`, and `included` objects are never serialized —
+    even when related-object inclusion is enabled on the webhook.
+  tags:
+    - Report events
+  x-persona-product: Reports
+  parameters:
+    - $ref: ../components/parameters/persona-signature-header.yaml
+    - $ref: ../components/parameters/persona-webhook-attempts-made.yaml
+    - $ref: ../components/parameters/persona-webhook-attempts-left.yaml
+    - $ref: ../components/parameters/persona-webhook-first-attempted-at.yaml
+  requestBody:
+    content:
+      application/json:
+        schema:
+          type: object
+          additionalProperties: false
+          properties:
+            data:
+              type: object
+              unevaluatedProperties: false
+              allOf:
+                - $ref: ../components/schemas/webhook-body-shared-data.yaml
+                - type: object
+                  properties:
+                    attributes:
+                      unevaluatedProperties: false
+                      allOf:
+                        - type: object
+                          properties:
+                            name:
+                              type: string
+                              const: report/email-address.redacted
+                            payload:
+                              type: object
+                              additionalProperties: false
+                              required:
+                                - data
+                              properties:
+                                data:
+                                  $ref: >-
+                                    ../components/schemas/report-email-address-redacted.yaml
+                        - $ref: >-
+                            ../components/schemas/webhook-body-shared-attributes.yaml
+        examples:
+          Example Body:
+            $ref: >-
+              ../components/examples/report-email-address-redacted-webhook-body.yaml
+  responses:
+    '200':
+      $ref: ../components/responses/success.yaml
